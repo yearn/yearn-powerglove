@@ -25,6 +25,12 @@ bun install
 - Lint: `bun run lint`
 - Format: `bun run format`
 
+## Exposure
+
+The **Exposure** tab shows TVL by chain and exposure by asset, protocol and market, along with available operating balances, underlying allocations and daily changes. Smaller priced vault contributions, markets and protocol groups can be expanded in the protocol table. Totals and CSV export include all matching positions.
+
+Set `YEARN_EXPOSURE_SNAPSHOT_URL` for the Vercel deployment or in local `.env` to the full HTTPS URL of a published JSON feed with a `{ "snapshot": ... }` response. Powerglove reads the feed through `GET /api/exposure`. The feed publisher manages collection and scheduling independently.
+
 ## Editing
 
 - App code lives in `src/`:
