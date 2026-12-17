@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { MainInfoPanel, VaultIdentity } from '@/components/main-info-panel'
 import {
   Drawer,
@@ -10,7 +10,6 @@ import {
   DrawerTitle
 } from '@/components/ui/drawer'
 import { useIsMobile } from '@/components/ui/use-mobile'
-import { isEnvioConfigured } from '@/lib/envio-client'
 import type { MainInfoPanelProps } from '@/types/dataTypes'
 import { PerformanceControlsContext } from './PerformanceControlsContext'
 import { getVaultReportSectionId, VaultReportNavigation } from './VaultReportNavigation'
@@ -58,15 +57,10 @@ export function StandardVaultPage({ mainInfo, showAction, charts, strategies, va
     if (drawerIdentityRef.current) observer.observe(drawerIdentityRef.current)
     return () => observer.disconnect()
   }, [isMobile])
-  const hasActivity = isEnvioConfigured()
-  const visibleSections = useMemo(
-    () => sections.filter((section) => section.id !== 'activity' || hasActivity),
-    [hasActivity]
-  )
   const content = { performance: charts, strategies, activity: vaultActivity }
   if (isMobile) {
-    const mobileSections = visibleSections.filter((section) => section.id !== 'overview')
-    const activeSection = visibleSections.find((section) => section.id === expanded)
+    const mobileSections = sections.filter((section) => section.id !== 'overview')
+    const activeSection = sections.find((section) => section.id === expanded)
     const changeSection = (value: string) => {
       setExpanded(value)
       window.history.replaceState(
@@ -90,7 +84,7 @@ export function StandardVaultPage({ mainInfo, showAction, charts, strategies, va
           </section>
         </div>
         <div className="shrink-0 border-x border-b border-border pb-[env(safe-area-inset-bottom)]">
-          {visibleSections
+          {sections
             .filter((section) => section.id !== 'overview')
             .map((section) => (
               <button
@@ -209,8 +203,8 @@ export function StandardVaultPage({ mainInfo, showAction, charts, strategies, va
       <section id={getVaultReportSectionId('vault', 'overview')} className="scroll-mt-28 bg-white">
         <MainInfoPanel {...mainInfo} showAction={showAction} />
       </section>
-      <VaultReportNavigation ariaLabel="Vault report sections" prefix="vault" sections={visibleSections} />
-      {visibleSections
+      <VaultReportNavigation ariaLabel="Vault report sections" prefix="vault" sections={sections} />
+      {sections
         .filter((section) => section.id !== 'overview')
         .map((section) => (
           <section

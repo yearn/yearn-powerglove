@@ -31,27 +31,7 @@ afterEach(() => {
 })
 
 describe('Vault report activity availability', () => {
-  it.each(['', '   '])('omits the activity heading, shell and navigation when Envio is unset (%j)', (env) => {
-    vi.stubEnv('VITE_PUBLIC_ENVIO_GRAPHQL_URL', env)
-    const { container } = render(
-      <StandardVaultPage
-        showAction
-        mainInfo={mainInfo}
-        charts={<p>Charts</p>}
-        strategies={<p>Allocations</p>}
-        vaultActivity={null}
-      />
-    )
-    expect(screen.queryByRole('heading', { name: 'Vault activity' })).toBeNull()
-    expect(screen.queryByRole('link', { name: 'Vault activity' })).toBeNull()
-    expect(container.querySelector('#vault-activity')).toBeNull()
-    expect(screen.getByText('Vault description')).toBeTruthy()
-    expect(screen.getByRole('heading', { name: 'Performance' })).toBeTruthy()
-    expect(screen.getByText('Allocations')).toBeTruthy()
-  })
-
-  it('keeps the activity navigation and content when Envio is configured', () => {
-    vi.stubEnv('VITE_PUBLIC_ENVIO_GRAPHQL_URL', 'https://events.example/graphql')
+  it('keeps the activity navigation and content', () => {
     render(
       <StandardVaultPage
         showAction
@@ -69,7 +49,6 @@ describe('Vault report activity availability', () => {
 
 it('opens mobile sections in a drawer while preserving the overview', async () => {
   viewport.mobile = true
-  vi.stubEnv('VITE_PUBLIC_ENVIO_GRAPHQL_URL', 'https://events.example/graphql')
   render(
     <StandardVaultPage
       mainInfo={mainInfo}

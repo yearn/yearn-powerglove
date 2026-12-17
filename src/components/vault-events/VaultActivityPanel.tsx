@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import type { ChainId } from '@/constants/chains'
 import { getVaultEventAddresses } from '@/constants/featuredVaults'
-import { isEnvioConfigured } from '@/lib/envio-client'
 import { cn } from '@/lib/utils'
 import type { VaultExtended } from '@/types/vaultTypes'
 import { VaultEventsPanel } from './VaultEventsPanel'
@@ -94,8 +93,6 @@ export function VaultActivityPanel({
       window.removeEventListener('resize', scheduleMeasure)
     }
   }, [maxHeight, snapToRows])
-
-  if (!isEnvioConfigured()) return null
 
   const sharedPanelProps = {
     vaultChainId,
