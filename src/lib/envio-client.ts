@@ -1,14 +1,4 @@
-function getEnvioGraphqlUrl(): string {
-  const envioGraphqlUrl = import.meta.env.VITE_PUBLIC_ENVIO_GRAPHQL_URL?.trim()
-  if (!envioGraphqlUrl) {
-    throw new Error('Historical user events require VITE_PUBLIC_ENVIO_GRAPHQL_URL to be configured.')
-  }
-  return envioGraphqlUrl
-}
-
-export function isEnvioConfigured(): boolean {
-  return Boolean(import.meta.env.VITE_PUBLIC_ENVIO_GRAPHQL_URL?.trim())
-}
+const ENVIO_PROXY_PATH = '/api/envio'
 
 const headers: Record<string, string> = {
   'Content-Type': 'application/json'
@@ -19,7 +9,7 @@ export async function queryEnvio<T>(
   variables?: Record<string, unknown>,
   options?: { signal?: AbortSignal }
 ): Promise<T> {
-  const response = await fetch(getEnvioGraphqlUrl(), {
+  const response = await fetch(ENVIO_PROXY_PATH, {
     method: 'POST',
     headers,
     body: JSON.stringify({ query, variables }),

@@ -50,7 +50,16 @@ export default defineConfig(({ mode }) => {
       return req.url ?? '/'
     }
   }
-  const proxy = { ...yvUsdAprProxy, '/api/': statsApiProxy }
+  const envioUrl = env.ENVIO_GRAPHQL_URL ? new URL(env.ENVIO_GRAPHQL_URL) : undefined
+  const envioProxy = envioUrl && {
+    '^/api/envio/?(?:\\?|$)': {
+      target: envioUrl.origin,
+      changeOrigin: true,
+      headers: { Authorization: `Bearer ${env.ENVIO_PASSWORD}` },
+      rewrite: () => envioUrl.pathname
+    }
+  }
+  const proxy = { ...yvUsdAprProxy, ...envioProxy, '/api/': statsApiProxy }
 
   return {
     plugins: [TanStackRouterVite({ target: 'react', autoCodeSplitting: true }), react()],

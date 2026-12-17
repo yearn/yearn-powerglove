@@ -21,7 +21,6 @@ const resizeCallbacks = new Set<() => void>()
 
 beforeEach(() => {
   height = 300
-  vi.stubEnv('VITE_PUBLIC_ENVIO_GRAPHQL_URL', 'https://events.example/graphql')
   vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(() => height)
   vi.stubGlobal(
     'ResizeObserver',
