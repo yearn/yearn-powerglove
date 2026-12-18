@@ -125,3 +125,6 @@ docs/old-docs
 .codex
 .gstack/
 .vercel
+
+# Cloudflare
+.wrangler

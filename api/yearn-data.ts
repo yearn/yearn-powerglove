@@ -5,7 +5,7 @@ import {
 } from '../src/lib/fee-api-contract.js'
 import { assertHarvestSummary } from '../src/lib/harvest-api-contract.js'
 
-const DATA_ROUTES = new Set([
+export const DATA_ROUTES = new Set([
   '/api/publication',
   '/api/harvests',
   '/api/tvl',
