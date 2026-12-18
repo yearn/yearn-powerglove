@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --config vite.config.ts",
     "build": "tsc -b && vite build --config vite.config.ts",
+    "build:cloudflare": "bun run build",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome check --write .",
@@ -86,7 +87,8 @@
     "jsdom": "30.1.2",
     "typescript": "5.7.3",
     "vite": "6.4.3",
-    "vitest": "3.2.6"
+    "vitest": "3.2.6",
+    "wrangler": "4.163.0"
   },
   "overrides": {
     "graphql-tag": "2.12.7",
