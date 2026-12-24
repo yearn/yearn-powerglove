@@ -15,7 +15,7 @@ Add new items here as: `- (YYYY-MM-DD) <summary> (<where>)`
   - Audit the current logging/telemetry setup for RPC failures.
   - If no centralized reporting exists, add lightweight instrumentation (console grouping + future Sentry hook) so repeated oracle errors surface during QA and production monitoring.
 - (2026-01-01) ux: show oracle fallback banner/toast (oracle integration)
-  - When we fall back to direct APR-oracle data (due to yDaemon/APY failures), surface a toast or banner informing users that estimates may be less precise.
+  - When we fall back to direct APR-oracle data (due to Kong/APY failures), surface a toast or banner informing users that estimates may be less precise.
   - Hook this into the same telemetry/logging path so we can monitor how often the fallback is triggered.
 
 ## Bugs

@@ -48,8 +48,7 @@ export function VaultsProvider({ children }: { children: React.ReactNode }) {
       isDataReady,
       vaultsReady: !isVaultsLoading && vaultsData.length > 0,
       strategiesReady: !isVaultsLoading,
-      assetsReady: !isAssetsLoading && !!assets?.length,
-      yDaemonReady: !isVaultsLoading
+      assetsReady: !isAssetsLoading && !!assets?.length
     }
   }, [vaultsLoading, assetsLoading, vaultsData.length, assets])
 

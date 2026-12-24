@@ -117,7 +117,7 @@ export type Strategy = {
   allocationAmountUsd: number
   valuationBasis: 'totalDebtUsd' | 'currentDebtUsd'
   estimatedAPY: string
-  estimatedApySource?: 'ydaemon' | 'oracle' | 'graph'
+  estimatedApySource?: 'oracle' | 'graph'
   tokenSymbol: string
   tokenIconUri: string
   details: StrategyDetails
